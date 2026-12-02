@@ -356,6 +356,50 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
 .iggrid a::after{content:"↗";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.75rem;background:rgb(227 38 43/.55);opacity:0;transition:opacity .3s}
 @media(hover:hover){.iggrid a:hover img{transform:scale(1.06)}.iggrid a:hover::after{opacity:1}}
 @media(prefers-reduced-motion:reduce){.u,.rise{opacity:1!important;transform:none!important}}
+
+/* ===== mobile & tablette ===== */
+@media(max-width:1023px){
+  .layer{position:relative}
+  .layer>.shade{display:none}
+  .layer>.inner{transform:none!important;visibility:visible!important}
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+}
+@media(max-width:639px){
+  :root{--g:1.25rem}
+  [data-hero],.hcol{min-height:auto}
+  .hcol{padding:1.25rem var(--g) 2rem}
+  .ident h1{font-size:clamp(2.6rem,13vw,3.6rem)}
+  .meta li{font-size:1rem;line-height:1.15}
+  .gscore .n{font-size:3.25rem}
+  .pframe{width:100%}
+  .bp dl.stats3{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  .stats3 dd{font-size:1.7rem}
+  .stats3 dt{white-space:normal}
+  /* coach */
+  .chead{font-size:clamp(2.6rem,13vw,3.4rem)}
+  .cintro{gap:1.5rem}
+  .cpan{flex-direction:column}.cpan>*{flex:1 1 auto}
+  .cal{grid-template-columns:repeat(2,minmax(0,1fr));padding:1.75rem var(--g)}
+  .card{gap:.45rem}
+  /* parcours hyrox */
+  [data-season]{min-height:auto;display:flex;flex-direction:column}
+  .scol{order:-1}
+  .stage{position:relative;inset:auto;height:80vw;margin:-1rem 0 1.5rem}
+  .scol{min-height:auto;gap:1.5rem;padding:4.5rem var(--g) 2.5rem}
+  .shead{font-size:clamp(2.4rem,11vw,3rem)}
+  .sintro{width:100%;font-size:1.05rem}
+  .splate{align-self:stretch;width:100%}
+  /* chronos */
+  .tlwrap{padding-top:5rem;gap:2rem}
+  .row .yrw{display:none}
+  .plate,.row.c .plate,.row.s .plate{width:90%}
+  .cap{font-size:1rem}
+  /* textes et grilles */
+  h2,.sh h2{word-break:normal;overflow-wrap:anywhere}
+  .places button{padding-left:0;padding-right:0}
+  .ffoot .cta{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -734,7 +778,7 @@ $$('[data-hero] .fade').forEach(el=>el.style.opacity=0);
   const pinned=[];
   $$('.stack').forEach(st=>{const layers=$$(':scope>.layer',st);for(let i=0;i<layers.length-1;i++){const inn=$('.inner',layers[i]);if(inn)pinned.push({inner:inn,shade:$('.shade',layers[i]),next:layers[i+1]});}});
   const phone=matchMedia('(max-width:639px)'); let q=0;
-  const apply=()=>{q=0;const view=innerHeight||1,shrink=phone.matches?0:.1;
+  const apply=()=>{q=0;if(innerWidth<1024){for(const {inner,shade} of pinned){inner.style.transform='';shade.style.opacity=0;inner.style.visibility='visible';}return;}const view=innerHeight||1,shrink=phone.matches?0:.1;
     for(const {inner,shade,next} of pinned){const p=Math.min(1,Math.max(0,1-next.getBoundingClientRect().top/view));
       inner.style.transform=p>0&&shrink>0?`scale(${1-shrink*p})`:'';shade.style.opacity=.55*p;inner.style.visibility=p>=1?'hidden':'visible';}};
   addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(apply);},{passive:true}); addEventListener('resize',apply); apply();
@@ -854,7 +898,7 @@ $$('canvas.cheq').forEach(cv=>{
   drawDots();
   // fit stage
   const stage=$('#stage'),art=$('#art');
-  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;let s,tx0,ty0;if(w>=1024){s=Math.max(w/1440,h/800);tx0=(w-1440*s)/2;ty0=(h-800*s)/2;}else{s=w/(1150-400);tx0=-400*s+0;ty0=(h-800*s)/2+h*.08;}art.style.transform=`translate(${tx0}px,${ty0}px) scale(${s})`;art._s=s;art._t=[tx0,ty0];};
+  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;let s,tx0,ty0;if(w>=1024){s=Math.max(w/1440,h/800);tx0=(w-1440*s)/2;ty0=(h-800*s)/2;}else if(w<640){s=w/1100;tx0=-170*s;ty0=(h-800*s)/2;}else{s=w/(1150-400);tx0=-400*s+0;ty0=(h-800*s)/2+h*.08;}art.style.transform=`translate(${tx0}px,${ty0}px) scale(${s})`;art._s=s;art._t=[tx0,ty0];};
   new ResizeObserver(fit).observe(stage);fit();
   // loops: grid crawl, ping, meridian
   const axes=$$('.gax',svg),mer=$('#meridian');const t0=performance.now();
