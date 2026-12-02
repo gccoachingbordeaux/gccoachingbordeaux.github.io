@@ -252,7 +252,7 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
 .fsoc a:hover{color:var(--accent)}
 @media(min-width:640px){.ffig{display:block}}
 @media(max-width:639px){
-  [data-foot]{min-height:760px}
+  [data-foot]{min-height:900px}
   .fhead{left:var(--g);right:auto;top:5rem;align-items:flex-start;text-align:left}
   .fnav{top:auto;bottom:16rem;transform:none;left:var(--g);right:var(--g)}
   .fnav a{width:100%;border-bottom:1px solid rgb(255 255 255/.15);padding-bottom:.4rem;justify-content:flex-start}.fnav a::after{content:'→';margin-left:auto;color:var(--accent)}
@@ -400,6 +400,65 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
   .places button{padding-left:0;padding-right:0}
   .ffoot .cta{font-size:1rem}
 }
+
+/* ===== v6 : bilan, tarifs, résultats, étapes, FAQ, légal ===== */
+.bilanbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem var(--g) calc(.75rem + env(safe-area-inset-bottom));background:var(--ink);color:#fff;transform:translateY(110%);transition:transform .45s var(--ease)}
+.bilanbar.on{transform:none}
+.bilanbar p{font-size:.85rem;line-height:1.25;text-transform:uppercase}.bilanbar p b{display:block;color:var(--accent);font-size:1rem}
+.bilanbar button{flex:none;min-height:46px;padding:0 1.1rem;background:var(--accent);color:#fff;text-transform:uppercase;font-weight:700;font-size:.9rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+@media(min-width:1024px){.bilanbar{left:auto;right:1.5rem;bottom:1.5rem;padding:1rem 1.25rem;max-width:26rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}}
+.bp .bilbtn{margin-top:.9rem;display:inline-flex;align-items:center;gap:.6rem;min-height:42px;padding:0 1rem;background:var(--accent);color:#fff;text-transform:uppercase;font-weight:700;font-size:.85rem}
+.bp dl.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem;flex-direction:initial}
+.prices dt{font-size:.72rem;text-transform:uppercase;letter-spacing:-.02em;line-height:1.1}
+.prices dd{font-family:var(--disp);font-weight:700;font-size:1.65rem;letter-spacing:-.05em;line-height:.9;margin-top:.45rem;white-space:nowrap}
+.prices dd small{display:block;font-family:inherit;font-size:.7rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:.3rem;text-transform:uppercase}
+.bilanhero{position:relative;display:grid;gap:1.25rem;background:var(--ink);color:#fff;padding:1.75rem;margin-bottom:1.5rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.bilanhero .eb{color:var(--accent)}
+.bilanhero h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,3.4vw,3rem);text-transform:uppercase;letter-spacing:-.03em;line-height:1}
+.bilanhero h3 span{color:var(--accent)}
+.bilanhero p{font-size:1rem;line-height:1.55;color:rgb(255 255 255/.78);max-width:40rem}
+.bilanhero ul{display:grid;gap:.5rem;font-size:.95rem}
+.bilanhero li{display:flex;gap:.6rem;align-items:flex-start;line-height:1.4}.bilanhero li::before{content:'✓';color:var(--accent);font-weight:700}
+.bilanhero button{justify-self:start;min-height:50px;padding:0 1.4rem;background:var(--accent);color:#fff;text-transform:uppercase;font-weight:700;letter-spacing:.02em;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+@media(min-width:900px){.bilanhero{grid-template-columns:1.2fr 1fr auto;align-items:center}}
+.priceband{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ice200);margin-bottom:1.5rem}
+.priceband div{background:var(--bg);padding:1.1rem 1rem}
+.priceband b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,3vw,2.6rem);letter-spacing:-.05em;color:var(--accent);line-height:.95}
+.priceband span{display:block;margin-top:.35rem;font-size:.8rem;text-transform:uppercase;line-height:1.25}
+@media(min-width:900px){.priceband{grid-template-columns:repeat(4,1fr)}}
+.steps{list-style:none;padding:0;display:grid;gap:1.25rem;grid-template-columns:1fr;margin-top:2.5rem}
+.steps li{position:relative;padding:1.5rem;border:1px solid var(--ice200);background:#fff}
+.steps .n{font-family:var(--disp);font-weight:800;font-size:2.6rem;color:var(--accent);line-height:.9;letter-spacing:-.05em}
+.steps h3{margin:.6rem 0 .5rem;font-size:1.15rem;font-weight:700;text-transform:uppercase}
+.steps p{font-size:.95rem;line-height:1.55;opacity:.75}
+@media(min-width:768px){.steps{grid-template-columns:repeat(2,1fr)}}@media(min-width:1200px){.steps{grid-template-columns:repeat(4,1fr)}}
+.res{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:700px){.res{grid-template-columns:repeat(2,1fr)}}@media(min-width:1150px){.res{grid-template-columns:repeat(3,1fr)}}
+.rcard{position:relative;display:flex;flex-direction:column;background:var(--ink);color:#fff;overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.rcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
+.rcard .in{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.65rem}
+.rcard .big{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5vw,3.6rem);line-height:.9;letter-spacing:-.05em;color:var(--accent)}
+.rcard .lab{font-size:.78rem;text-transform:uppercase;color:var(--steel)}
+.rcard p{font-size:.98rem;line-height:1.55;color:rgb(255 255 255/.82)}
+.rcard .who{margin-top:auto;padding-top:.4rem;font-size:.85rem;text-transform:uppercase;font-weight:600}
+.faq{display:flex;flex-direction:column;border-top:1px solid var(--ink700);margin-top:2.5rem}
+.faq details{border-bottom:1px solid var(--ink700)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.2rem 0;font-weight:700;font-size:1.05rem;text-transform:uppercase}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--accent);font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq details p{padding:0 0 1.25rem;font-size:.98rem;line-height:1.6;opacity:.8;max-width:46rem}
+.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.8rem;text-transform:uppercase}
+.legal a{color:var(--w40);text-decoration:underline;text-underline-offset:3px}.legal a:hover{color:#fff}
+.ldoc{position:fixed;inset:0;z-index:85;display:none;background:rgb(9 10 11/.6);backdrop-filter:blur(8px);padding:1rem;overflow:auto}
+.ldoc.on{display:block}
+.ldoc .box{position:relative;max-width:46rem;margin:2rem auto;background:var(--bg);padding:2.25rem 1.75rem}
+.ldoc h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:1rem}
+.ldoc h3{margin:1.6rem 0 .5rem;font-size:1rem;font-weight:700;text-transform:uppercase}
+.ldoc p,.ldoc li{font-size:.95rem;line-height:1.6;opacity:.85}
+.ldoc ul{list-style:disc;padding-left:1.25rem}
+.ldoc .x{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;font-size:1.6rem;line-height:1}
+.ldoc mark{background:#fff3b0;padding:0 .2em}
 </style>
 </head>
 <body>
@@ -427,9 +486,9 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
     <header class="mast rise" data-in="0">
       <a class="logo" href="#top" aria-label="GC Coaching, accueil">GC<b>/</b>COACHING</a>
       <nav aria-label="Navigation principale"><ul>
-        <li><a href="#coach">Le coach</a></li><li><a href="#course">Hyrox</a></li><li><a href="#chronos">Chronos</a></li><li><a href="#formules">Formules</a></li><li><a href="#avis">Avis</a></li><li><a href="#instagram">Instagram</a></li><li><a href="#contact">Contact</a></li>
+        <li><a href="#coach">Le coach</a></li><li><a href="#course">Hyrox</a></li><li><a href="#chronos">Chronos</a></li><li><a href="#formules">Tarifs</a></li><li><a href="#resultats">Résultats</a></li><li><a href="#avis">Avis</a></li><li><a href="#instagram">Instagram</a></li><li><a href="#contact">Contact</a></li>
       </ul></nav>
-      <button class="garage" data-book><span aria-hidden="true">[ </span>Réserver<span aria-hidden="true"> → ]</span></button>
+      <button class="garage" data-book data-o="11"><span aria-hidden="true">[ </span>Bilan gratuit<span aria-hidden="true"> → ]</span></button>
       <button class="burger" id="burger" aria-label="Ouvrir le menu"><i></i><i></i></button>
     </header>
 
@@ -462,17 +521,19 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
       <div class="panels rise" data-in="900">
         <div class="bp">
           <svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg>
-          <p class="eb">Prochain objectif</p>
-          <dl><dt>Hyrox Toulouse</dt><dd>Prépa en cours</dd><dd>Février 2027</dd></dl>
+          <p class="eb">Premier rendez-vous</p>
+          <dl><dt>Bilan gratuit</dt><dd>On parle de ton objectif, de ton niveau et de ton emploi du temps</dd></dl>
+          <button class="bilbtn" data-book data-o="11">Je réserve mon bilan <span aria-hidden="true">→</span></button>
         </div>
         <div class="bp">
           <svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg>
-          <p class="eb">En chiffres</p>
-          <dl class="stats3">
-            <div><dt>Avis</dt><dd class="rw" data-letters="73" data-lstag="26"><span class="sr">73</span></dd></div>
-            <div><dt>Années</dt><dd class="rw" data-letters="7" data-lstag="26" data-delay="90"><span class="sr">7</span></dd></div>
-            <div><dt>Abonnés</dt><dd class="rw" data-letters="15K" data-lstag="26" data-delay="180"><span class="sr">15K</span></dd></div>
+          <p class="eb">Tarifs</p>
+          <dl class="prices">
+            <div><dt>Séance solo</dt><dd>50 €<small>1 h</small></dd></div>
+            <div><dt>Séance duo</dt><dd>35 €<small>par pers.</small></dd></div>
+            <div><dt>À distance</dt><dd>110 €<small>dès / mois</small></dd></div>
           </dl>
+          <a href="#formules" style="display:inline-block;margin-top:.8rem;font-size:.8rem;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px">Toutes les formules →</a>
         </div>
       </div>
     </div>
@@ -482,9 +543,9 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" fill="none" stroke="currentColor"/><path d="M13 10.5v11l9-5.5z" fill="var(--accent)"/></svg>
         <span><b>Mes conseils en vidéo</b><em>@guillaumecnv</em></span>
       </a>
-      <button class="cta" data-book>
+      <button class="cta" data-book data-o="11">
         <svg class="f" viewBox="0 0 220 50" preserveAspectRatio="none" aria-hidden="true"><path d="M220 42L212.932 50H0V0H220V42Z" fill="#090a0b"/><path class="flood" d="M220 42L212.932 50H0V0H220V42Z" fill="var(--accent)"/><path d="M220 42L212.932 50H0V0H220V42Z" fill="none" stroke="var(--accent)" stroke-opacity=".25"/><path d="M205 49.5H213L219.5 42V36M212 0.5H219.5V7M8 0.5H0.5V7M7.5 49.5H0.5V42.5" fill="none" stroke="var(--accent)"/></svg>
-        <span class="lbl">Réserver</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg>
+        <span class="lbl">Bilan gratuit</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg>
       </button>
       <div class="soc"><a href="https://www.instagram.com/guillaumecnv/" target="_blank" rel="noopener">Inst</a><a href="tel:+33787475755">07 87 47 57 55</a></div>
     </div>
@@ -515,7 +576,7 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
       <svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg>
       <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M15.5 3l3.7 7.6 8.3 1.2-6 5.9 1.4 8.3-7.4-3.9-7.4 3.9 1.4-8.3-6-5.9 8.3-1.2z" fill="none" stroke="currentColor"/></svg><div><div class="l">Note Google</div><div class="f">5,0</div></div></div>
       <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M4 26V14M11 26V8M18 26V17M25 26V4" stroke="currentColor"/></svg><div><div class="l">Avis</div><div class="f">73</div></div></div>
-      <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M9 4h13v6a6.5 6.5 0 0 1-13 0zM15.5 16.5V22M10 27h11M9 6H4c0 4 2 6 5 6M22 6h5c0 4-2 6-5 6" fill="none" stroke="currentColor"/></svg><div><div class="l">Mon chrono Hyrox</div><div class="f">1:22</div></div></div>
+      <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M9 4h13v6a6.5 6.5 0 0 1-13 0zM15.5 16.5V22M10 27h11M9 6H4c0 4 2 6 5 6M22 6h5c0 4-2 6-5 6" fill="none" stroke="currentColor"/></svg><div><div class="l">Coach depuis</div><div class="f">2019</div></div></div>
       <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><circle cx="15.5" cy="17" r="11" fill="none" stroke="currentColor"/><path d="M15.5 17l5-6M12 2h7" stroke="currentColor"/></svg><div><div class="l">Disponibilité</div><div class="f">7/7</div></div></div>
     </div>
   </div>
@@ -537,6 +598,34 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
 </section>
 
 
+<!-- ============ FORMULES ============ -->
+<section class="sec light" id="formules" aria-labelledby="hfo">
+  <div class="sh">
+    <h2 id="hfo" class="disp big"><span class="rw" data-words="Les" data-wstag="110" data-fwd></span><span class="rw" data-words="formules" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Les formules</span></h2>
+    <p class="lead rise" data-fwdin="300">En salle à On Air, chez toi, dehors ou à distance. Les prix sont affichés clairement, sans frais cachés. Si tu hésites entre deux formules, on en parle pendant le bilan gratuit.</p>
+  </div>
+  <div class="bilanhero rise" data-fwdin="0">
+    <div><p class="eb">Pour commencer</p><h3>Premier bilan <span>gratuit</span></h3></div>
+    <div><p>Avant de parler programme, on fait connaissance. Tu m'expliques ce que tu veux changer, ce que tu as déjà essayé et le temps que tu peux y consacrer. Je te dis honnêtement ce qui est réaliste et quelle formule te correspond.</p>
+      <ul><li>Ton objectif et ton point de départ</li><li>Tes habitudes d'entraînement et d'alimentation</li><li>La formule adaptée, sans engagement</li></ul></div>
+    <button data-book data-o="11">Réserver mon bilan →</button>
+  </div>
+  <div class="priceband rise" data-fwdin="80">
+    <div><b>50 €</b><span>La séance individuelle d'1 h</span></div>
+    <div><b>35 €</b><span>Par personne en duo (70 € la séance)</span></div>
+    <div><b>500 €</b><span>Le pack 10 séances, plan alimentaire offert</span></div>
+    <div><b>110 €</b><span>Par mois, à partir de, en suivi à distance</span></div>
+  </div>
+  <ul class="offers" id="offers"></ul>
+  <p class="note rise" data-fwdin="200">Suivis à distance payés au mois. Coaching en groupe ou en entreprise à partir de 3 personnes, sur devis.</p>
+  <ol class="steps">
+    <li class="rise" data-fwdin="0"><span class="n">01</span><h3>Le bilan gratuit</h3><p>On fait le point sur ton objectif, ton niveau, tes contraintes et ce que tu manges au quotidien. Tu repars avec une idée claire de ce qu'on peut faire ensemble.</p></li>
+    <li class="rise" data-fwdin="100"><span class="n">02</span><h3>Ton programme</h3><p>Je construis tes séances selon ton niveau, ton matériel et ton planning. Pas de programme copié-collé : celui-ci est fait pour toi.</p></li>
+    <li class="rise" data-fwdin="200"><span class="n">03</span><h3>Les séances</h3><p>En salle à On Air, chez toi, dehors ou à distance. Je corrige tes mouvements pour que tu progresses sans te blesser.</p></li>
+    <li class="rise" data-fwdin="300"><span class="n">04</span><h3>Le suivi</h3><p>On regarde ce qui avance et ce qui bloque, et on ajuste les charges, le volume ou l'alimentation. C'est là que se font les vrais résultats.</p></li>
+  </ol>
+</section>
+
 <!-- ============ METHODE ============ -->
 <section class="sec light" id="methode" aria-labelledby="hm">
   <div class="sh">
@@ -555,16 +644,6 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
     <li class="bp rise" data-fwdin="200"><svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg><p class="eb">03</p><h3>Disponible 7j/7</h3><p>Une question, un doute sur un exercice : je réponds vite, par SMS ou sur Instagram.</p></li>
     <li class="bp rise" data-fwdin="300"><svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg><p class="eb">04</p><h3>Toujours en formation</h3><p>Biomécanique, nutrition, nouvelles méthodes : je me forme en continu pour mieux te faire progresser.</p></li>
   </ul>
-</section>
-
-<!-- ============ FORMULES ============ -->
-<section class="sec light" id="formules" aria-labelledby="hfo">
-  <div class="sh">
-    <h2 id="hfo" class="disp big"><span class="rw" data-words="Les" data-wstag="110" data-fwd></span><span class="rw" data-words="formules" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Les formules</span></h2>
-    <p class="lead rise" data-fwdin="300">En salle à On Air, chez toi, dehors ou à distance. Choisis la formule qui colle à ton objectif.</p>
-  </div>
-  <ul class="offers" id="offers"></ul>
-  <p class="note rise" data-fwdin="200">Suivis à distance payés au mois. Coaching en groupe ou en entreprise à partir de 3 personnes, sur devis.</p>
 </section>
 
 <div class="stack">
@@ -586,7 +665,7 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
     <div class="splate rise" id="splate" data-fwdin="260">
       <svg viewBox="0 0 277 78" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 0.5H276.5V69L268 77.5H0.5Z" fill="var(--ink)" stroke="var(--accent)" vector-effect="non-scaling-stroke"/><line x1="83" y1="0" x2="83" y2="78" stroke="var(--accent)" vector-effect="non-scaling-stroke"/></svg>
       <div class="bd"><svg viewBox="0 0 37 23" fill="none" stroke="var(--accent)"><ellipse cx="18.5" cy="11.5" rx="18" ry="11"/><line x1=".5" y1="11.5" x2="36.5" y2="11.5"/><ellipse id="meridian" cx="18.5" cy="11.5" rx="18" ry="11"/></svg><span>Hyrox <span class="acc">/ 2026</span></span></div>
-      <dl><div><dt>1:22:37</dt><dd>mon chrono</dd></div><div><dt>8 km</dt><dd>de course</dd></div><div><dt>8</dt><dd>stations</dd></div></dl>
+      <dl><div><dt>8 km</dt><dd>de course</dd></div><div><dt>8</dt><dd>stations</dd></div><div><dt>1</dt><dd>plan sur mesure</dd></div></dl>
     </div>
   </div>
   <div class="stations" id="stList"></div>
@@ -615,6 +694,22 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
   <ul class="places" id="places"></ul>
 </section>
 
+<!-- ============ RESULTATS ============ -->
+<section class="sec light" id="resultats" aria-labelledby="hr">
+  <div class="sh">
+    <h2 id="hr" class="disp big"><span class="rw" data-words="Leurs" data-wstag="110" data-fwd></span><span class="rw" data-words="résultats" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Leurs résultats</span></h2>
+    <p class="lead rise" data-fwdin="300">Des élèves qui sont partis de très différents points de départ. Certains voulaient perdre du poids, d'autres reprendre confiance ou boucler leur premier Hyrox. Voilà où ils en sont arrivés.</p>
+  </div>
+  <div class="res">
+    <article class="rcard rise" data-fwdin="0"><div class="in"><span class="lab">Perte de poids</span><span class="big">−13 kg</span><p>Hatice a atteint son premier objectif sans se priver. Un entraînement adapté, une alimentation qu'elle pouvait tenir, et pas de régime impossible à suivre.</p><span class="who">Hatice H. · avis Google</span></div></article>
+    <article class="rcard rise" data-fwdin="80"><div class="in"><span class="lab">Perte de poids</span><span class="big">4 mois</span><p>C'est le temps qu'il a fallu à Antoinette pour atteindre son objectif, avec un programme qui changeait régulièrement. Un an plus tard, elle est toujours suivie.</p><span class="who">Antoinette F. · avis Google</span></div></article>
+    <article class="rcard rise" data-fwdin="160"><div class="in"><span class="lab">Remise en forme</span><span class="big">3 grossesses</span><p>Cliente depuis 2019, Ingrid a retrouvé le corps qu'elle avait avant ses trois grossesses. Le travail paie quand on le fait dans la durée.</p><span class="who">Ingrid L. · avis Google</span></div></article>
+    <article class="rcard rise" data-fwdin="0"><img data-i="r2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Deux élèves à l'arrivée de l'Hyrox Bordeaux 2026" loading="lazy"><div class="in"><span class="lab">Hyrox Bordeaux 2026</span><span class="big">1:25:22</span><p>Deux élèves préparés ensemble, qui passent la ligne main dans la main.</p><span class="who">Élèves GC Coaching</span></div></article>
+    <article class="rcard rise" data-fwdin="80"><img data-i="r1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Une élève à l'arrivée de l'Hyrox Bordeaux 2026" loading="lazy"><div class="in"><span class="lab">Hyrox Bordeaux 2026</span><span class="big">2:13:38</span><p>Un premier Hyrox terminé, avec des stations travaillées en technique avant d'être chargées.</p><span class="who">Élève GC Coaching</span></div></article>
+    <article class="rcard rise" data-fwdin="160"><img data-i="r4" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Une élève à l'arrivée de l'Hyrox Bordeaux 2026" loading="lazy"><div class="in"><span class="lab">Hyrox Bordeaux 2026</span><span class="big">3:08:38</span><p>Plus de trois heures d'effort, et l'arrivée quand même. Finir, c'était l'objectif, et il est atteint.</p><span class="who">Élève GC Coaching</span></div></article>
+  </div>
+</section>
+
 <!-- ============ AVIS ============ -->
 <section class="sec light" id="avis" aria-labelledby="ha">
   <canvas class="cheq" data-carry="dark" style="z-index:0" aria-hidden="true"></canvas>
@@ -631,6 +726,15 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
   <div class="rtrack" id="rtrack" tabindex="0" aria-label="Avis clients"></div>
   <div class="rfoot"><p class="note">Quelques avis résumés, publiés sur mon ancien site. Les 73 avis complets sont sur ma fiche Google.</p>
     <div class="rnav"><button id="rvP" aria-label="Avis précédent">←</button><button id="rvN" aria-label="Avis suivant">→</button></div></div>
+  <h3 class="disp" style="margin-top:4rem;font-size:clamp(1.8rem,3.6vw,2.8rem);text-transform:uppercase;letter-spacing:-.03em">Questions fréquentes<span class="acc">.</span></h3>
+  <div class="faq">
+    <details><summary>Je débute complètement, c'est pour moi ?</summary><p>Oui. Une bonne partie de mes élèves n'avaient jamais fait de musculation avant. On commence avec des charges légères, on apprend les bons mouvements, et on augmente quand tu es prêt.</p></details>
+    <details><summary>Comment se passe le coaching à distance ?</summary><p>Tu reçois ton programme sur l'application Traener, avec les séances, les charges et les vidéos des exercices. Tu m'envoies tes vidéos pour que je corrige ta technique, et on fait un bilan chaque semaine pour ajuster.</p></details>
+    <details><summary>Combien de temps dure une séance ?</summary><p>Une heure. Échauffement, travail principal, puis un retour au calme. On adapte le contenu à ton objectif du moment : force, perte de poids, course ou Hyrox.</p></details>
+    <details><summary>Je peux venir avec quelqu'un ?</summary><p>Oui, c'est le coaching en duo : 70 € la séance à deux, soit 35 € par personne. Ça marche très bien entre amis, en couple ou entre collègues.</p></details>
+    <details><summary>Est-ce que tu t'occupes aussi de l'alimentation ?</summary><p>Oui. Le plan alimentaire est offert avec le pack 10 séances, et il est inclus dans la formule entraînement + nutrition à distance. On part de ce que tu manges déjà, pas d'un régime tout fait.</p></details>
+    <details><summary>Je prépare un Hyrox ou une course, tu peux m'aider ?</summary><p>C'est ma spécialité. On planifie la course, le renforcement et les stations ensemble jusqu'au jour J, que ce soit ton premier Hyrox, un 10 km, un semi ou un marathon.</p></details>
+  </div>
 </section>
 
 
@@ -645,14 +749,14 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
     <a href="#course" class="rw" data-letters="Hyrox" data-lstag="22" data-delay="340" data-fwd></a>
     <a href="#chronos" class="rw" data-letters="Chronos" data-lstag="22" data-delay="420" data-fwd></a>
     <a href="#lieux" class="rw" data-letters="Lieux" data-lstag="22" data-delay="460" data-fwd></a>
-    <a href="#formules" class="rw" data-letters="Formules" data-lstag="22" data-delay="500" data-fwd></a>
+    <a href="#formules" class="rw" data-letters="Tarifs" data-lstag="22" data-delay="500" data-fwd></a>
     <a href="https://share.google/a29Si4hIAfjUYuJZ7" target="_blank" rel="noopener" class="rw" data-letters="Avis Google" data-lstag="22" data-delay="580" data-fwd></a>
   </nav>
   <div class="ffoot">
-    <p class="copy rise" data-fwdin="640">© 2026 GC Coaching. On Air Fitness, Villenave-d'Ornon. Tous droits réservés.</p>
-    <button class="cta rise" data-fwdin="720" data-book>
+    <div class="rise" data-fwdin="640" style="display:flex;flex-direction:column;gap:.6rem"><p class="copy">© 2026 GC Coaching. On Air Fitness, Villenave-d'Ornon. Tous droits réservés.</p><p class="legal"><a href="#" data-legal="ml">Mentions légales</a><a href="#" data-legal="pc">Confidentialité</a></p></div>
+    <button class="cta rise" data-fwdin="720" data-book data-o="11">
       <svg class="f" viewBox="0 0 275 50" preserveAspectRatio="none" aria-hidden="true"><path class="flood" d="M0.5 0.5H274.5V41.165L266.165 49.5H0.5Z" fill="var(--accent)"/><path d="M0.5 0.5H274.5V41.165L266.165 49.5H0.5Z" fill="none" stroke="var(--accent)" vector-effect="non-scaling-stroke"/></svg>
-      <span class="lbl">Réserver une séance</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg>
+      <span class="lbl">Mon bilan gratuit</span><svg class="arr" aria-hidden="true"><use href="#arr"/></svg>
     </button>
     <div class="fsoc rise" data-fwdin="800"><a href="https://www.instagram.com/guillaumecnv/" target="_blank" rel="noopener">Instagram</a><a href="tel:+33787475755">07 87 47 57 55</a></div>
   </div>
@@ -661,19 +765,43 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top"><a class="logo" href="#top" data-close>GC<b style="color:var(--accent)">/</b>COACHING</a><button class="x" id="sheetX" aria-label="Fermer le menu"><i></i><i></i></button></div>
   <nav>
-    <a class="disp" href="#coach" data-close>Le coach</a><a class="disp" href="#course" data-close>Hyrox</a><a class="disp" href="#chronos" data-close>Chronos</a><a class="disp" href="#formules" data-close>Formules</a><a class="disp" href="#lieux" data-close>Où s'entraîner</a><a class="disp" href="#avis" data-close>Avis</a><a class="disp" href="#instagram" data-close>Instagram</a><a class="disp" href="#contact" data-close>Contact</a><a class="disp acc" href="#" data-book data-close>Réserver</a>
+    <a class="disp" href="#coach" data-close>Le coach</a><a class="disp" href="#course" data-close>Hyrox</a><a class="disp" href="#chronos" data-close>Chronos</a><a class="disp" href="#formules" data-close>Tarifs</a><a class="disp" href="#resultats" data-close>Résultats</a><a class="disp" href="#lieux" data-close>Où s'entraîner</a><a class="disp" href="#avis" data-close>Avis</a><a class="disp" href="#instagram" data-close>Instagram</a><a class="disp" href="#contact" data-close>Contact</a><a class="disp acc" href="#" data-book data-close>Réserver</a>
   </nav>
 </div>
 
+
+<div class="bilanbar" id="bilanbar"><p>Premier rendez-vous<b>Bilan gratuit</b></p><button data-book data-o="11">Je réserve →</button></div>
+
+<div class="ldoc" id="ml" role="dialog" aria-modal="true" aria-labelledby="mlT"><div class="box"><button class="x" data-lclose aria-label="Fermer">×</button>
+  <h2 id="mlT">Mentions légales</h2>
+  <h3>Éditeur du site</h3>
+  <p>GC Coaching, entreprise individuelle de Guillaume <mark>[NOM]</mark><br>Statut : <mark>[micro-entrepreneur]</mark> · SIRET : <mark>[NUMÉRO SIRET]</mark><br>Adresse : <mark>[ADRESSE PROFESSIONNELLE]</mark><br>Téléphone : 07 87 47 57 55 · E-mail : <mark>[ADRESSE E-MAIL]</mark></p>
+  <p>Coach sportif diplômé du brevet d'État. Carte professionnelle d'éducateur sportif n° <mark>[NUMÉRO DE CARTE PRO]</mark>.</p>
+  <h3>Directeur de la publication</h3><p>Guillaume <mark>[NOM]</mark></p>
+  <h3>Hébergement</h3><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  <h3>Lieu des séances en salle</h3><p>On Air Fitness, 5 avenue du 7ème Art, 33140 Villenave-d'Ornon.</p>
+  <h3>Propriété intellectuelle</h3><p>Les textes, photos et logos de ce site appartiennent à GC Coaching ou sont utilisés avec l'accord des personnes concernées. Toute reproduction sans autorisation est interdite.</p>
+  <h3>Responsabilité</h3><p>Les conseils présents sur ce site sont généraux et ne remplacent pas un avis médical. Avant de reprendre le sport, en cas de douleur ou de problème de santé, consulte un médecin.</p>
+</div></div>
+
+<div class="ldoc" id="pc" role="dialog" aria-modal="true" aria-labelledby="pcT"><div class="box"><button class="x" data-lclose aria-label="Fermer">×</button>
+  <h2 id="pcT">Politique de confidentialité</h2>
+  <p>Dernière mise à jour : décembre 2026.</p>
+  <h3>Ce que le site collecte</h3><p>Rien n'est enregistré sur ce site. Le formulaire de réservation prépare simplement un message sur ton téléphone. C'est toi qui choisis de me l'envoyer par SMS ou sur Instagram. Le site n'utilise ni compte client, ni cookie publicitaire, ni outil de mesure d'audience.</p>
+  <h3>Ce que je reçois quand tu me contactes</h3><p>Ton prénom, ton numéro ou ton compte Instagram, et ce que tu me dis de ton objectif. Pendant le coaching, je peux aussi recueillir des informations sur ta condition physique, tes mensurations ou ton alimentation, uniquement pour adapter ton programme.</p>
+  <h3>Pourquoi et combien de temps</h3><p>Ces informations servent uniquement à te répondre, à organiser tes séances et à suivre ta progression. Elles ne sont jamais vendues ni transmises à des tiers. Je les conserve pendant la durée du coaching, puis au maximum 3 ans après notre dernier échange, sauf si tu demandes leur suppression avant.</p>
+  <h3>Services utilisés</h3><ul><li>GitHub Pages pour héberger le site</li><li>Google Fonts et jsDelivr pour afficher les polices et les animations : ton adresse IP leur est transmise techniquement au chargement de la page</li><li>SMS, Instagram et l'application Traener pour nos échanges et ton programme</li></ul>
+  <h3>Tes droits</h3><p>Tu peux à tout moment demander à consulter, corriger ou supprimer tes données, ou t'opposer à leur utilisation. Écris-moi au 07 87 47 57 55 ou à <mark>[ADRESSE E-MAIL]</mark>. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).</p>
+</div></div>
 <div id="book" role="dialog" aria-modal="true" aria-labelledby="bkT">
   <div class="box">
     <button class="cl" id="bkX" aria-label="Fermer"><i></i><i></i></button>
-    <p class="eb">Réserver une séance</p>
+    <p class="eb" id="bkE">Réserver une séance</p>
     <h2 id="bkT" class="disp">Ton objectif<span class="acc">.</span></h2>
     <form id="bkF">
       <label>Prénom<input name="n" required autocomplete="given-name"></label>
-      <label>Formule<select name="o" id="bkO"><option>Préparation Hyrox</option><option>Préparation course à pied</option><option>Renforcement musculaire</option><option>Perte de poids</option><option>Séance individuelle</option><option>Coaching en duo</option><option>Entraînement + nutrition à distance</option><option>Suivi entraînement à distance</option><option>Suivi nutrition</option><option>Groupe ou entreprise</option><option>Je ne sais pas encore</option></select></label>
-      <label>Où en es-tu, que vises-tu ?<textarea name="g" rows="4" required placeholder="Hyrox Toulouse, premier semi, perte de poids…"></textarea></label>
+      <label>Formule<select name="o" id="bkO"><option>Préparation Hyrox</option><option>Préparation course à pied</option><option>Renforcement musculaire</option><option>Perte de poids</option><option>Séance individuelle</option><option>Coaching en duo</option><option>Entraînement + nutrition à distance</option><option>Suivi entraînement à distance</option><option>Suivi nutrition</option><option>Groupe ou entreprise</option><option>Je ne sais pas encore</option><option>Premier bilan gratuit</option></select></label>
+      <label>Où en es-tu, que vises-tu ?<textarea name="g" rows="4" required placeholder="Mon premier Hyrox, perdre 8 kg, courir un semi…"></textarea></label>
       <button class="sbtn" type="submit">Préparer mon message</button>
     </form>
     <div class="done">
@@ -11035,13 +11163,13 @@ $$('canvas.cheq').forEach(cv=>{
 /* ---------- chronos timeline ---------- */
 {
   const E=[
-    {y:'1:22:37',f:'c',img:I['me'],alt:"Guillaume à l'arrivée de l'Hyrox Bordeaux 2026, 1 h 22 min 37 s",cap:['Mon chrono.','Je fais ce que je demande à mes élèves : courir, pousser, tirer, et passer la ligne.']},
+    {y:'Le jour J',f:'c',img:I['me'],alt:"Guillaume à l'arrivée de l'Hyrox Bordeaux 2026",cap:['Le jour J.','Je connais la course de l\'intérieur. Le jour J, je suis au bord du parcours pour mes élèves, du départ jusqu\'à la dernière wall ball.']},
     {y:'Avant',f:'s',a:'r',img:I['g2'],alt:"Guillaume avec un élève avant le départ"},
     {y:'1:25:22',f:'c',img:I['r2'],alt:"Deux élèves à l'arrivée en 1 h 25 min 22 s",cap:['La course.','Huit fois un kilomètre entre les stations : on construit l\'endurance sans perdre la force.']},
     {y:'1:29:20',f:'s',a:'l',img:I['r3'],alt:"Un élève à l'arrivée en 1 h 29 min 20 s"},
     {y:'2:13:38',f:'c',img:I['r1'],alt:"Une élève à l'arrivée en 2 h 13 min 38 s",cap:['Les stations.','Sled, wall balls, burpees : chaque atelier se travaille en technique, puis en charge.']},
     {y:'Ensemble',f:'s',a:'r',img:I['g3'],alt:"Guillaume avec des proches après la course"},
-    {y:'3:08:38',f:'c',img:I['r4'],alt:"Une élève à l'arrivée en 3 h 08 min 38 s",cap:['Jusqu\'à la ligne.','Chaque élève a son objectif. Le tien, on le prépare ensemble pour l\'Hyrox Toulouse.']},
+    {y:'3:08:38',f:'c',img:I['r4'],alt:"Une élève à l'arrivée en 3 h 08 min 38 s",cap:['Jusqu\'à la ligne.','Certains visent un chrono, d\'autres veulent simplement finir debout. Chaque objectif compte, et le tien se prépare séance après séance.']},
   ];
   $('#rows').innerHTML=E.map((e,i)=>`<div class="row ${e.f} ${e.a||''}" data-i="${i}">
     <div class="lay" data-par="${e.f==='c'?20:60}"><div class="plate"><div class="fill"><div class="slot"><img src="${e.img}" alt="${e.alt}" loading="lazy"></div></div><svg style="color:var(--stone)"><use href="#plateO"/></svg></div></div>
@@ -11139,10 +11267,22 @@ $$('canvas.cheq').forEach(cv=>{
   matchMedia('(min-width:1280px)').addEventListener('change',e=>{if(e.matches&&sh.classList.contains('on'))close();});
 }
 
+
+/* ---------- légal + barre bilan ---------- */
+{
+  const openL=id=>{const d=$('#'+id);d.classList.add('on');stopScroll();};
+  const closeL=()=>{$$('.ldoc.on').forEach(d=>d.classList.remove('on'));startScroll();};
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(a){e.preventDefault();openL(a.dataset.legal);return;}
+    if(e.target.closest('[data-lclose]')||e.target.classList.contains('ldoc'))closeL();});
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeL();});
+  const bar=$('#bilanbar'),ft=$('#contact'),bkk=$('#book');
+  const upd=()=>{const y=scrollY,fr=ft.getBoundingClientRect().top;bar.classList.toggle('on',y>innerHeight*0.9&&fr>innerHeight*0.6&&!bkk.classList.contains('on'));};
+  addEventListener('scroll',upd,{passive:true});setInterval(upd,600);
+}
 /* ---------- booking ---------- */
 {
   const bk=$('#book'),f=$('#bkF');
-  const open=(o)=>{bk.classList.remove('ok');bk.classList.add('on');stopScroll();if(o!==undefined&&o!=='')$('#bkO').selectedIndex=+o;setTimeout(()=>f.elements.n.focus(),50);};
+  const open=(o)=>{bk.classList.remove('ok');bk.classList.add('on');stopScroll();if(o!==undefined&&o!=='')$('#bkO').selectedIndex=+o;$('#bkE').textContent=(o==='11'||o===11)?'Premier bilan gratuit':'Réserver une séance';setTimeout(()=>f.elements.n.focus(),50);};
   const close=()=>{bk.classList.remove('on');startScroll();};
   document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();setTimeout(()=>open(b.dataset.o),b.closest('#sheet')?360:0);});
   $('#bkX').addEventListener('click',close);bk.addEventListener('click',e=>{if(e.target===bk)close();});
