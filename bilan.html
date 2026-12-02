@@ -266,9 +266,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     var data={'_subject':'Nouveau bilan gratuit : '+q('nom').value.trim(),'_template':'table','_captcha':'false',
       'Prénom':q('nom').value.trim(),'Contact':q('contact').value.trim(),'Objectif':ans['objectif'],'Niveau':ans['niveau'],
       'Disponibilité':ans['disponibilité'],'Format':ans['format'],'Message':q('plus').value.trim()||'—'};
-    fetch('https://formsubmit.co/ajax/gcaranove@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){return r.json()}).then(function(j){ if(String(j.success)!=='true') throw 0; track('envoye'); done(true); })
-      .catch(function(){ track('erreur'); done(false); });
+    var finished=false, ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=setTimeout(function(){ if(finished) return; finished=true; try{ctrl&&ctrl.abort()}catch(e){} track('timeout'); done(false); },9000);
+    fetch('https://formsubmit.co/ajax/gcaranove@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){return r.text()}).then(function(t){ var j={}; try{j=JSON.parse(t)}catch(e){}
+        if(finished) return; finished=true; clearTimeout(timer);
+        if(String(j.success)==='true'){ track('envoye'); done(true); } else { track('erreur'); done(false); } })
+      .catch(function(){ if(finished) return; finished=true; clearTimeout(timer); track('erreur'); done(false); });
   }
   function done(ok){
     sending=false; cur=6; render();
