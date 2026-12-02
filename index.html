@@ -194,7 +194,7 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
 }
 
 /* ===== coach / paddock ===== */
-[data-coach]{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);min-height:100lvh}
+[data-coach]{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);min-height:100lvh;--band-h:0px}
 .band{position:absolute;left:0;right:0;bottom:0;height:var(--band-h,11.74vw);background:var(--ink)}
 .cfig{position:absolute;inset:0;z-index:10;pointer-events:none}
 .cfig img{position:absolute;bottom:0;left:56%;transform:translateX(-50%);height:102%;width:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(#000,#000);mask-image:linear-gradient(to right,transparent 0,#000 18%,#000 82%,transparent 100%)}
@@ -426,7 +426,7 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
 .priceband b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,3vw,2.6rem);letter-spacing:-.05em;color:var(--accent);line-height:.95}
 .priceband span{display:block;margin-top:.35rem;font-size:.8rem;text-transform:uppercase;line-height:1.25}
 @media(min-width:900px){.priceband{grid-template-columns:repeat(4,1fr)}}
-.steps{list-style:none;padding:0;display:grid;gap:1.25rem;grid-template-columns:1fr;margin-top:2.5rem}
+.steps{list-style:none;padding:0;display:grid;gap:1.25rem;grid-template-columns:1fr;margin-top:0}
 .steps li{position:relative;padding:1.5rem;border:1px solid var(--ice200);background:#fff}
 .steps .n{font-family:var(--disp);font-weight:800;font-size:2.6rem;color:var(--accent);line-height:.9;letter-spacing:-.05em}
 .steps h3{margin:.6rem 0 .5rem;font-size:1.15rem;font-weight:700;text-transform:uppercase}
@@ -521,22 +521,11 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
       <div class="panels rise" data-in="900">
         <div class="bp">
           <svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg>
-          <p class="eb">Premier rendez-vous</p>
-          <dl><dt>Bilan gratuit</dt><dd>On parle de ton objectif, de ton niveau et de ton emploi du temps</dd></dl>
-          <button class="bilbtn" data-book data-o="11">Je réserve mon bilan <span aria-hidden="true">→</span></button>
-        </div>
-        <div class="bp">
-          <svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg>
-          <p class="eb">Tarifs</p>
-          <dl class="prices">
-            <div><dt>Séance solo</dt><dd>50 €<small>1 h</small></dd></div>
-            <div><dt>Séance duo</dt><dd>35 €<small>par pers.</small></dd></div>
-            <div><dt>À distance</dt><dd>110 €<small>dès / mois</small></dd></div>
-          </dl>
-          <a href="#formules" style="display:inline-block;margin-top:.8rem;font-size:.8rem;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px">Toutes les formules →</a>
+          <p class="eb">Le coaching</p>
+          <p style="margin-top:.7rem;font-size:.95rem;line-height:1.5">Un programme fait pour toi, des séances encadrées et un suivi chaque semaine. Tu progresses, je m'occupe du plan.</p>
         </div>
       </div>
-    </div>
+        </div>
 
     <div class="acts rise" data-in="1500">
       <a class="ig" href="https://www.instagram.com/guillaumecnv/" target="_blank" rel="noopener">
@@ -553,8 +542,21 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
 </section>
 </div><div class="shade"></div></div>
 
-<!-- ============ COACH ============ -->
 <div class="layer l2">
+<!-- ============ LE COACHING ============ -->
+<section class="sec light" id="coaching" aria-labelledby="hcg">
+  <div class="sh">
+    <h2 id="hcg" class="disp big"><span class="rw" data-words="Le" data-wstag="110" data-fwd></span><span class="rw" data-words="coaching" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Le coaching</span></h2>
+    <p class="lead rise" data-fwdin="300">Tu as un objectif : perdre du poids, te muscler, courir plus vite ou finir ton premier Hyrox. Moi, je construis le chemin pour y arriver et je reste avec toi jusqu'au bout. Voilà comment ça se passe.</p>
+  </div>
+  <ol class="steps">
+    <li class="rise" data-fwdin="0"><span class="n">01</span><h3>Le bilan gratuit</h3><p>On fait le point sur ton objectif, ton niveau, ton emploi du temps et ce que tu manges. C'est gratuit et sans engagement : tu repars avec une idée claire de ce qu'on peut faire ensemble.</p></li>
+    <li class="rise" data-fwdin="100"><span class="n">02</span><h3>Ton programme</h3><p>Je construis tes séances selon ton niveau, ton matériel et ton planning. Pas de programme copié-collé : celui-ci est fait pour toi.</p></li>
+    <li class="rise" data-fwdin="200"><span class="n">03</span><h3>Les séances</h3><p>Je suis là pour corriger chaque mouvement et adapter les charges. Tu progresses sans te blesser, et sans te demander si tu fais bien.</p></li>
+    <li class="rise" data-fwdin="300"><span class="n">04</span><h3>Le suivi</h3><p>On regarde ce qui avance et ce qui bloque, et on ajuste les charges, le volume ou l'alimentation. C'est là que se font les vrais résultats.</p></li>
+  </ol>
+</section>
+<!-- ============ COACH ============ -->
 <section data-coach id="coach" aria-labelledby="hc">
   <canvas class="contour" id="cCoach" data-col="rgb(9 10 11/.08)" aria-hidden="true"></canvas>
   <div class="band"></div>
@@ -574,35 +576,20 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
     </div>
     <div class="bp rise" data-fwdin="460">
       <svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg>
-      <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M15.5 3l3.7 7.6 8.3 1.2-6 5.9 1.4 8.3-7.4-3.9-7.4 3.9 1.4-8.3-6-5.9 8.3-1.2z" fill="none" stroke="currentColor"/></svg><div><div class="l">Note Google</div><div class="f">5,0</div></div></div>
-      <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M4 26V14M11 26V8M18 26V17M25 26V4" stroke="currentColor"/></svg><div><div class="l">Avis</div><div class="f">73</div></div></div>
       <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><path d="M9 4h13v6a6.5 6.5 0 0 1-13 0zM15.5 16.5V22M10 27h11M9 6H4c0 4 2 6 5 6M22 6h5c0 4-2 6-5 6" fill="none" stroke="currentColor"/></svg><div><div class="l">Coach depuis</div><div class="f">2019</div></div></div>
       <div class="srow"><svg viewBox="0 0 31 31" aria-hidden="true"><circle cx="15.5" cy="17" r="11" fill="none" stroke="currentColor"/><path d="M15.5 17l5-6M12 2h7" stroke="currentColor"/></svg><div><div class="l">Disponibilité</div><div class="f">7/7</div></div></div>
     </div>
   </div>
-  <div class="cal" id="coach-offres" aria-label="Formules et tarifs"></div>
+  
 </section>
 </div>
 </div>
-
-<!-- ============ INSTAGRAM ============ -->
-<section class="sec light" id="instagram" aria-labelledby="hi">
-  <div class="sh">
-    <h2 id="hi" class="disp big"><span class="rw" data-words="Suis-moi" data-wstag="110" data-fwd></span><span class="rw" data-words="sur Instagram" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Suis-moi sur Instagram</span></h2>
-    <div class="igcard rise" data-fwdin="250">
-      <p class="lead">Des conseils en vidéo chaque semaine sur l'Hyrox, la course à pied, le renforcement musculaire et la perte de poids.</p>
-      <a class="igbtn" href="https://www.instagram.com/guillaumecnv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span><b>@guillaumecnv</b><em>15,8 K abonnés</em></span><span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-  <ul class="iggrid" id="iggrid"></ul>
-</section>
-
 
 <!-- ============ FORMULES ============ -->
 <section class="sec light" id="formules" aria-labelledby="hfo">
   <div class="sh">
     <h2 id="hfo" class="disp big"><span class="rw" data-words="Les" data-wstag="110" data-fwd></span><span class="rw" data-words="formules" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Les formules</span></h2>
-    <p class="lead rise" data-fwdin="300">En salle à On Air, chez toi, dehors ou à distance. Les prix sont affichés clairement, sans frais cachés. Si tu hésites entre deux formules, on en parle pendant le bilan gratuit.</p>
+    <p class="lead rise" data-fwdin="300">Deux façons de travailler ensemble : en présentiel, séance par séance, ou à distance avec un suivi mensuel. Tu hésites ? On choisit ensemble pendant le bilan.</p>
   </div>
   <div class="bilanhero rise" data-fwdin="0">
     <div><p class="eb">Pour commencer</p><h3>Premier bilan <span>gratuit</span></h3></div>
@@ -610,40 +597,9 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
       <ul><li>Ton objectif et ton point de départ</li><li>Tes habitudes d'entraînement et d'alimentation</li><li>La formule adaptée, sans engagement</li></ul></div>
     <button data-book data-o="11">Réserver mon bilan →</button>
   </div>
-  <div class="priceband rise" data-fwdin="80">
-    <div><b>50 €</b><span>La séance individuelle d'1 h</span></div>
-    <div><b>35 €</b><span>Par personne en duo (70 € la séance)</span></div>
-    <div><b>500 €</b><span>Le pack 10 séances, plan alimentaire offert</span></div>
-    <div><b>110 €</b><span>Par mois, à partir de, en suivi à distance</span></div>
-  </div>
   <ul class="offers" id="offers"></ul>
   <p class="note rise" data-fwdin="200">Suivis à distance payés au mois. Coaching en groupe ou en entreprise à partir de 3 personnes, sur devis.</p>
-  <ol class="steps">
-    <li class="rise" data-fwdin="0"><span class="n">01</span><h3>Le bilan gratuit</h3><p>On fait le point sur ton objectif, ton niveau, tes contraintes et ce que tu manges au quotidien. Tu repars avec une idée claire de ce qu'on peut faire ensemble.</p></li>
-    <li class="rise" data-fwdin="100"><span class="n">02</span><h3>Ton programme</h3><p>Je construis tes séances selon ton niveau, ton matériel et ton planning. Pas de programme copié-collé : celui-ci est fait pour toi.</p></li>
-    <li class="rise" data-fwdin="200"><span class="n">03</span><h3>Les séances</h3><p>En salle à On Air, chez toi, dehors ou à distance. Je corrige tes mouvements pour que tu progresses sans te blesser.</p></li>
-    <li class="rise" data-fwdin="300"><span class="n">04</span><h3>Le suivi</h3><p>On regarde ce qui avance et ce qui bloque, et on ajuste les charges, le volume ou l'alimentation. C'est là que se font les vrais résultats.</p></li>
-  </ol>
-</section>
-
-<!-- ============ METHODE ============ -->
-<section class="sec light" id="methode" aria-labelledby="hm">
-  <div class="sh">
-    <h2 id="hm" class="disp big"><span class="rw" data-words="Ma" data-wstag="110" data-fwd></span><span class="rw" data-words="méthode" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Ma méthode</span></h2>
-    <p class="lead rise" data-fwdin="300">Un programme construit pour toi, ajusté chaque semaine, du premier rendez-vous jusqu'à la ligne d'arrivée.</p>
-  </div>
-  <ul class="pills">
-    <li class="rise" data-fwdin="0"><span class="pl light">Objectif</span></li>
-    <li class="rise" data-fwdin="120"><span class="pl red">Méthode</span></li>
-    <li class="rise" data-fwdin="240"><span class="pl dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">mène à</span></span></li>
-    <li class="rise" data-fwdin="360"><span class="pl ghost">Résultats</span></li>
-  </ul>
-  <ul class="vals">
-    <li class="bp rise" data-fwdin="100"><svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg><p class="eb">01</p><h3>Prépa Hyrox et course</h3><p>Course, stations et renforcement musculaire planifiés ensemble jusqu'au jour J, que tu vises un 10 km, un marathon ou ton premier Hyrox.</p></li>
-    <li class="bp rise" data-fwdin="150"><svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg><p class="eb">02</p><h3>Renfo et perte de poids</h3><p>Un programme de musculation et un plan alimentaire adaptés pour perdre du poids durablement et gagner en force, sans frustration.</p></li>
-    <li class="bp rise" data-fwdin="200"><svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg><p class="eb">03</p><h3>Disponible 7j/7</h3><p>Une question, un doute sur un exercice : je réponds vite, par SMS ou sur Instagram.</p></li>
-    <li class="bp rise" data-fwdin="300"><svg class="brk tl"><use href="#brk"/></svg><svg class="brk tr"><use href="#brk"/></svg><svg class="brk bl"><use href="#brk"/></svg><svg class="brk br"><use href="#brk"/></svg><p class="eb">04</p><h3>Toujours en formation</h3><p>Biomécanique, nutrition, nouvelles méthodes : je me forme en continu pour mieux te faire progresser.</p></li>
-  </ul>
+  
 </section>
 
 <div class="stack">
@@ -698,15 +654,12 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
 <section class="sec light" id="resultats" aria-labelledby="hr">
   <div class="sh">
     <h2 id="hr" class="disp big"><span class="rw" data-words="Leurs" data-wstag="110" data-fwd></span><span class="rw" data-words="résultats" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Leurs résultats</span></h2>
-    <p class="lead rise" data-fwdin="300">Des élèves qui sont partis de très différents points de départ. Certains voulaient perdre du poids, d'autres reprendre confiance ou boucler leur premier Hyrox. Voilà où ils en sont arrivés.</p>
+    <p class="lead rise" data-fwdin="300">Trois élèves, trois objectifs différents. Ce qu'ils ont en commun : ils ont tenu dans la durée.</p>
   </div>
   <div class="res">
     <article class="rcard rise" data-fwdin="0"><div class="in"><span class="lab">Perte de poids</span><span class="big">−13 kg</span><p>Hatice a atteint son premier objectif sans se priver. Un entraînement adapté, une alimentation qu'elle pouvait tenir, et pas de régime impossible à suivre.</p><span class="who">Hatice H. · avis Google</span></div></article>
     <article class="rcard rise" data-fwdin="80"><div class="in"><span class="lab">Perte de poids</span><span class="big">4 mois</span><p>C'est le temps qu'il a fallu à Antoinette pour atteindre son objectif, avec un programme qui changeait régulièrement. Un an plus tard, elle est toujours suivie.</p><span class="who">Antoinette F. · avis Google</span></div></article>
     <article class="rcard rise" data-fwdin="160"><div class="in"><span class="lab">Remise en forme</span><span class="big">3 grossesses</span><p>Cliente depuis 2019, Ingrid a retrouvé le corps qu'elle avait avant ses trois grossesses. Le travail paie quand on le fait dans la durée.</p><span class="who">Ingrid L. · avis Google</span></div></article>
-    <article class="rcard rise" data-fwdin="0"><img data-i="r2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Deux élèves à l'arrivée de l'Hyrox Bordeaux 2026" loading="lazy"><div class="in"><span class="lab">Hyrox Bordeaux 2026</span><span class="big">1:25:22</span><p>Deux élèves préparés ensemble, qui passent la ligne main dans la main.</p><span class="who">Élèves GC Coaching</span></div></article>
-    <article class="rcard rise" data-fwdin="80"><img data-i="r1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Une élève à l'arrivée de l'Hyrox Bordeaux 2026" loading="lazy"><div class="in"><span class="lab">Hyrox Bordeaux 2026</span><span class="big">2:13:38</span><p>Un premier Hyrox terminé, avec des stations travaillées en technique avant d'être chargées.</p><span class="who">Élève GC Coaching</span></div></article>
-    <article class="rcard rise" data-fwdin="160"><img data-i="r4" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Une élève à l'arrivée de l'Hyrox Bordeaux 2026" loading="lazy"><div class="in"><span class="lab">Hyrox Bordeaux 2026</span><span class="big">3:08:38</span><p>Plus de trois heures d'effort, et l'arrivée quand même. Finir, c'était l'objectif, et il est atteint.</p><span class="who">Élève GC Coaching</span></div></article>
   </div>
 </section>
 
@@ -729,12 +682,25 @@ canvas.cheq{position:absolute;left:0;right:0;top:0;width:100%;height:34svh;point
   <h3 class="disp" style="margin-top:4rem;font-size:clamp(1.8rem,3.6vw,2.8rem);text-transform:uppercase;letter-spacing:-.03em">Questions fréquentes<span class="acc">.</span></h3>
   <div class="faq">
     <details><summary>Je débute complètement, c'est pour moi ?</summary><p>Oui. Une bonne partie de mes élèves n'avaient jamais fait de musculation avant. On commence avec des charges légères, on apprend les bons mouvements, et on augmente quand tu es prêt.</p></details>
-    <details><summary>Comment se passe le coaching à distance ?</summary><p>Tu reçois ton programme sur l'application Traener, avec les séances, les charges et les vidéos des exercices. Tu m'envoies tes vidéos pour que je corrige ta technique, et on fait un bilan chaque semaine pour ajuster.</p></details>
     <details><summary>Combien de temps dure une séance ?</summary><p>Une heure. Échauffement, travail principal, puis un retour au calme. On adapte le contenu à ton objectif du moment : force, perte de poids, course ou Hyrox.</p></details>
+    <details><summary>Comment se passe le coaching à distance ?</summary><p>Tu reçois ton programme sur l'application Traener, avec les séances, les charges et les vidéos des exercices. Tu m'envoies tes vidéos pour que je corrige ta technique, et on fait un bilan chaque semaine pour ajuster.</p></details>
     <details><summary>Je peux venir avec quelqu'un ?</summary><p>Oui, c'est le coaching en duo : 70 € la séance à deux, soit 35 € par personne. Ça marche très bien entre amis, en couple ou entre collègues.</p></details>
-    <details><summary>Est-ce que tu t'occupes aussi de l'alimentation ?</summary><p>Oui. Le plan alimentaire est offert avec le pack 10 séances, et il est inclus dans la formule entraînement + nutrition à distance. On part de ce que tu manges déjà, pas d'un régime tout fait.</p></details>
+    <details><summary>Est-ce que tu t'occupes aussi de l'alimentation ?</summary><p>Oui. On part de ce que tu manges déjà, pas d'un régime tout fait, et on ajuste petit à petit pour que ce soit tenable.</p></details>
     <details><summary>Je prépare un Hyrox ou une course, tu peux m'aider ?</summary><p>C'est ma spécialité. On planifie la course, le renforcement et les stations ensemble jusqu'au jour J, que ce soit ton premier Hyrox, un 10 km, un semi ou un marathon.</p></details>
   </div>
+</section>
+
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="sec light" id="instagram" aria-labelledby="hi">
+  <div class="sh">
+    <h2 id="hi" class="disp big"><span class="rw" data-words="Suis-moi" data-wstag="110" data-fwd></span><span class="rw" data-words="sur Instagram" data-wstag="110" data-delay="130" data-fwd><span class="u acc">.</span></span><span class="sr">Suis-moi sur Instagram</span></h2>
+    <div class="igcard rise" data-fwdin="250">
+      <p class="lead">Des conseils en vidéo chaque semaine sur l'Hyrox, la course à pied, le renforcement musculaire et la perte de poids.</p>
+      <a class="igbtn" href="https://www.instagram.com/guillaumecnv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span><b>@guillaumecnv</b><em>15,8 K abonnés</em></span><span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <ul class="iggrid" id="iggrid"></ul>
 </section>
 
 
@@ -11211,7 +11177,7 @@ $$('canvas.cheq').forEach(cv=>{
     {r:'À distance',n:'Training + nutrition',d:'par mois',x:839,w:124,m:'140 €'},
     {r:'À distance',n:'Nutrition',d:'par mois',x:1017,w:90,m:'110 €'},
   ];
-  const cal=$('#coach-offres');const sp=x=>`calc(50% + ${(x-720)/14.4}vw)`;
+  const cal=$('#coach-offres')||document.createElement('div');const sp=x=>`calc(50% + ${(x-720)/14.4}vw)`;
   const conns=[[416,126,1],[580,128,1],[743,136,-1],[914,124,-1]];
   cal.innerHTML=conns.map(([x,w,dir],i)=>`<div class="conn" data-dir="${dir}" style="left:${sp(x)};width:${w/14.4}vw"></div>`).join('')+
    O.map((o,i)=>`<button class="card rise ${o.live?'live':''}" data-book data-o="${o.live?0:[4,5,0,6,8][i]}" style="left:${sp(o.x+o.w/2)}"><span class="rd">${o.r}</span><span class="nm">${o.n}</span><span class="mk">${o.live?'<svg width="40" height="11" viewBox="-20 0 40 11" style="overflow:visible"><circle class="pulse" cx="0" cy="5.5" r="5.5" fill="none" stroke="var(--accent)"/><circle cx="0" cy="5.5" r="5.5" fill="var(--accent)"/></svg>':o.m}</span><span class="dt">${o.d}</span></button>`).join('')+
@@ -11229,12 +11195,12 @@ $$('canvas.cheq').forEach(cv=>{
 /* ---------- formules, lieux, avis ---------- */
 {
   const OFF=[
-    {c:'En présentiel',n:'Coaching individuel',p:'50 €',u:"la séance d'1 h",d:'Une séance rien que pour toi, avec des conseils adaptés à ta morphologie et un programme optimisé.',l:[['1 séance','50 €'],['Pack 10 séances','500 €'],['Plan alimentaire','offert avec le pack']],t:['1 h','Renfo musculaire','Perte de poids','Prépa Hyrox'],o:4},
-    {c:'En présentiel',n:'Coaching en duo',p:'70 €',u:'la séance à deux',d:'Entraîne-toi avec un ami ou ton conjoint et partagez le prix de la séance.',l:[['1 séance à deux','70 €'],['Soit par personne','35 €']],t:['1 h','35 € par personne'],o:5},
-    {c:'À distance',n:'Entraînement + nutrition',p:'dès 140 €',u:'par mois',d:"Programme personnalisé, plan alimentaire avec calcul des calories, application Traener, bilans chaque semaine et analyse vidéo.",l:[['3 mois','160 € / mois'],['6 mois','150 € / mois'],['12 mois','140 € / mois']],t:['Perte de poids','Prépa Hyrox ou course','Suivi 7j/7','Bilan hebdo'],o:6,hot:true},
-    {c:'À distance',n:'Suivi entraînement ou nutrition',p:'dès 110 €',u:'par mois',d:"Seulement le programme d'entraînement, ou seulement l'alimentation avec menus hebdomadaires. Même suivi 7j/7.",l:[['Entraînement · 3 / 6 / 12 mois','140 / 130 / 120 €'],['Nutrition · 3 / 6 / 12 mois','130 / 120 / 110 €']],t:['Application Traener','Ajustements réguliers'],o:7},
+    {c:'En présentiel',n:'Coaching individuel',p:'50 €',u:"la séance d'1 h",d:"Une heure rien que pour toi, en salle à On Air, chez toi ou dehors. Je corrige, j'ajuste et je te pousse au bon moment.",l:[['1 séance','50 €'],['Pack 10 séances','500 €'],['Plan alimentaire','offert avec le pack']],t:['1 h','Renfo musculaire','Perte de poids','Prépa Hyrox'],o:4},
+    {c:'En présentiel',n:'Coaching en duo',p:'70 €',u:'la séance à deux',d:"Même séance, à deux. Idéal avec un ami, ton conjoint ou un collègue pour se motiver.",l:[['1 séance à deux','70 €'],['Soit par personne','35 €']],t:['1 h','35 € par personne'],o:5},
+    {c:'À distance',n:'Entraînement + nutrition',p:'dès 140 €',u:'par mois',d:"Ton programme et ton plan alimentaire sur l'application Traener, un bilan chaque semaine et l'analyse vidéo de tes mouvements.",l:[['3 mois','160 € / mois'],['6 mois','150 € / mois'],['12 mois','140 € / mois']],t:['Perte de poids','Prépa Hyrox ou course','Suivi 7j/7','Bilan hebdo'],o:6,hot:true},
+    {c:'À distance',n:'Suivi entraînement ou nutrition',p:'dès 110 €',u:'par mois',d:"Uniquement l'entraînement, ou uniquement l'alimentation avec des menus chaque semaine.",l:[['Entraînement · 3 / 6 / 12 mois','140 / 130 / 120 €'],['Nutrition · 3 / 6 / 12 mois','130 / 120 / 110 €']],t:['Application Traener','Ajustements réguliers'],o:7},
   ];
-  $('#offers').innerHTML=OFF.map((f,i)=>`<li class="off rise" data-fwdin="${i*90}"><div class="top"><span>${f.c}</span>${f.hot?'<span class="hot">Idéal prépa Hyrox</span>':''}</div><h3>${f.n}</h3><div class="pr"><b>${f.p}</b><span>${f.u}</span></div><p>${f.d}</p><ul>${f.l.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><div class="tags">${f.t.map(x=>`<span>${x}</span>`).join('')}</div><button class="go" data-book data-o="${f.o}">Choisir <span aria-hidden="true">→</span></button></li>`).join('');
+  $('#offers').innerHTML=OFF.map((f,i)=>`<li class="off rise" data-fwdin="${i*90}"><div class="top"><span>${f.c}</span>${f.hot?'<span class="hot">Idéal prépa Hyrox</span>':''}</div><h3>${f.n}</h3><div class="pr"><b>${f.p}</b><span>${f.u}</span></div><p>${f.d}</p><ul>${f.l.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><button class="go" data-book data-o="${f.o}">Choisir <span aria-hidden="true">→</span></button></li>`).join('');
   const PL=[['En salle',"À On Air Fitness Villenave-d'Ornon : musculation, cardio et tout le matériel pour préparer ton Hyrox."],['À domicile',"Tu fais un peu de place chez toi ou dans ton jardin, j'apporte le matériel professionnel."],['En extérieur','Parc, forêt ou stade, seul, en duo, entre amis ou en famille.'],['En ligne',"Disponible 7j/7 pour tes questions et l'analyse vidéo de tes mouvements."],['En entreprise','Défis d\'équipe et travail postural pour décompresser et souder tes équipes.']];
   $('#places').innerHTML=PL.map((p,i)=>`<li class="rise" data-fwdin="${i*80}"><button data-book data-o="${i===4?9:''}"><span class="i">0${i+1}</span><h3>${p[0]}</h3><p>${p[1]}</p><span class="ar" aria-hidden="true">↗</span></button></li>`).join('');
   const RV=[['Hatice H.','A atteint son premier objectif, −13 kg, sans frustration, grâce à un sport et une alimentation adaptés.'],['Antoinette F.','Objectif de perte de poids atteint en 4 mois avec un programme varié, et toujours suivie un an après.'],['Ingrid L.',"Cliente depuis 2019, elle a retrouvé son corps d'avant ses trois grossesses."],['Marine B.','A découvert le sport en 4 mois de coaching et se sent fière de sa transformation.'],['Nicolas N.','Coaching en salle puis à distance, avec une vraie évolution physique et mentale.'],['Alexandre N.','8 mois de coaching avec un coach exigeant, qui pousse à aller chercher ses limites.'],['Carla M.','Une séance par semaine depuis 2021 : plus de tonus, plus de confiance, et un suivi même entre les séances.'],['Céline L.','Un coaching structuré, des progrès notés à chaque séance et des exercices toujours variés.'],['Fabian F.','Des programmes sportifs et nutritionnels qui ont relancé sa progression.'],['Yordanys M.',"A appris à se fixer un objectif et à l'atteindre, avec des résultats rapides."],['Christophe M.',"Un coaching individuel où les exercices suivent ses envies, qu'il recommande vivement."],['Guillaume N.','Un suivi complet, des séances qui poussent toujours plus loin et des prix abordables.']];
