@@ -185,6 +185,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <p class="sub">Pour que je puisse te répondre.</p>
     <label class="f">Ton prénom<input class="i" id="nom" autocomplete="given-name" placeholder="Ex. Camille"></label>
     <label class="f">Ton téléphone ou ton Instagram<input class="i" id="contact" autocomplete="tel" placeholder="06… ou @ton.compte"></label>
+    <label class="f">Ton e-mail (facultatif)<input class="i" id="mail" type="email" autocomplete="email" inputmode="email" placeholder="prenom@gmail.com"></label>
     <label class="f">Quelque chose à ajouter ? (facultatif)<textarea class="i" id="plus" placeholder="Une date de course, une blessure, ce qui t'a bloqué jusqu'ici…"></textarea></label>
     <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;opacity:0">
     <p class="err" id="err"></p>
@@ -201,7 +202,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <a class="sbtn ghost" id="sms" href="#">Par SMS</a>
       <button class="sbtn ghost" id="ig" type="button">Copier et ouvrir Instagram</button>
     </div>
-    <p class="note">Tes réponses me sont transmises par e-mail via le service FormSubmit. Elles servent uniquement à te recontacter pour ton bilan.</p>
+    <p class="note">Tes réponses me sont transmises par e-mail via le service Web3Forms. Elles servent uniquement à te recontacter pour ton bilan.</p>
   </section>
 </main>
 
@@ -227,7 +228,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   function msg(){
     var t='Bonjour Guillaume, je suis '+q('nom').value.trim()+'. Je voudrais réserver mon bilan gratuit.\n\n'+
       'Objectif : '+ans['objectif']+'\nNiveau : '+ans['niveau']+'\nDisponibilité : '+ans['disponibilité']+'\nFormat : '+ans['format']+
-      '\nMe contacter : '+q('contact').value.trim();
+      '\nMe contacter : '+q('contact').value.trim()+(q('mail').value.trim()?' / '+q('mail').value.trim():'');
     var p=q('plus').value.trim(); if(p) t+='\n\n'+p;
     return t;
   }
@@ -241,7 +242,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     next.disabled=!valid();
     nav.classList.toggle('hide',cur===6);
     if(cur===6){
-      var m=msg(), rows=[['Prénom',q('nom').value.trim()],['Objectif',ans['objectif']],['Niveau',ans['niveau']],['Disponibilité',ans['disponibilité']],['Format',ans['format']],['Contact',q('contact').value.trim()]];
+      var m=msg(), rows=[['Prénom',q('nom').value.trim()],['Objectif',ans['objectif']],['Niveau',ans['niveau']],['Disponibilité',ans['disponibilité']],['Format',ans['format']],['Contact',q('contact').value.trim()]].concat(q('mail').value.trim()?[['E-mail',q('mail').value.trim()]]:[]);
       q('recap').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1].replace(/</g,'&lt;')+'</dd></div>'}).join('');
       var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
       q('sms').href='sms:+'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(m);
@@ -263,12 +264,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   function submit(){
     if(sending) return; sending=true; next.disabled=true; next.textContent='Envoi…';
     if(q('hp').value){cur=6;render();return;}
-    var data={'_subject':'Nouveau bilan gratuit : '+q('nom').value.trim(),'_template':'table','_captcha':'false',
+    var data={access_key:'e07cf694-d64f-41ac-adcc-da1d65291843',subject:'Nouveau bilan gratuit : '+q('nom').value.trim(),from_name:'Bilan gratuit GC Coaching',
       'Prénom':q('nom').value.trim(),'Contact':q('contact').value.trim(),'Objectif':ans['objectif'],'Niveau':ans['niveau'],
-      'Disponibilité':ans['disponibilité'],'Format':ans['format'],'Message':q('plus').value.trim()||'—'};
+      'Disponibilité':ans['disponibilité'],'Format':ans['format'],'E-mail':q('mail').value.trim()||'—','Message':q('plus').value.trim()||'—'};
+    if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(q('mail').value.trim())) data.replyto=q('mail').value.trim();
     var finished=false, ctrl=('AbortController' in window)?new AbortController():null;
     var timer=setTimeout(function(){ if(finished) return; finished=true; try{ctrl&&ctrl.abort()}catch(e){} track('timeout'); done(false); },9000);
-    fetch('https://formsubmit.co/ajax/gcaranove@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
       .then(function(r){return r.text()}).then(function(t){ var j={}; try{j=JSON.parse(t)}catch(e){}
         if(finished) return; finished=true; clearTimeout(timer);
         if(String(j.success)==='true'){ track('envoye'); done(true); } else { track('erreur'); done(false); } })
